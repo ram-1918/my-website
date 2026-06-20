@@ -63,6 +63,42 @@ a {
   flex-wrap: wrap;
 }
 
+.site-nav {
+  container-type: inline-size;
+}
+
+.company-tile {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78),
+    0 18px 38px rgba(54, 53, 49, 0.08);
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.company-tile:hover {
+  transform: translateY(-4px);
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 24px 48px rgba(54, 53, 49, 0.14);
+}
+
+.scroll-reveal {
+  animation: reveal-up 700ms ease both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 28%;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .email-link,
 .social-links a,
 .social-links span,
@@ -154,8 +190,8 @@ a {
 }
 
 .profile-mark img {
-  width: clamp(82px, 10vw, 124px);
-  height: clamp(82px, 10vw, 124px);
+  width: clamp(92px, 10.5vw, 132px);
+  height: clamp(92px, 10.5vw, 132px);
   border: 5px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
   object-fit: cover;
@@ -165,18 +201,18 @@ a {
 
 .profile-mark span {
   position: absolute;
-  left: clamp(66px, 8.4vw, 102px);
-  top: clamp(18px, 2.3vw, 28px);
+  left: clamp(74px, 8.8vw, 108px);
+  top: clamp(20px, 2.4vw, 30px);
   width: max-content;
-  max-width: 185px;
-  padding: clamp(7px, 1vw, 10px) clamp(12px, 1.4vw, 16px);
+  max-width: 200px;
+  padding: clamp(8px, 1vw, 11px) clamp(14px, 1.6vw, 18px);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
   color: #202020;
-  font-size: clamp(0.68rem, 1vw, 0.8rem);
-  font-weight: 700;
+  font-size: clamp(0.78rem, 1.02vw, 0.9rem);
+  font-weight: 750;
   transform: rotate(-10deg);
-  box-shadow: 0 12px 30px rgba(35, 35, 35, 0.08);
+  box-shadow: 0 14px 32px rgba(35, 35, 35, 0.09);
 }
 
 .profile-mark span::after {
@@ -286,13 +322,22 @@ a {
 }
 
 .section-heading p {
+  margin: 0;
+}
+
+.about-kicker {
   display: inline-flex;
-  margin: 0 0 18px;
-  padding: 8px 18px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 clamp(18px, 3vw, 28px);
+  padding: clamp(9px, 1.1vw, 12px) clamp(18px, 2vw, 24px);
   border-radius: 999px;
   background: #ffffff;
-  font-size: 0.74rem;
+  color: #202020;
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  font-weight: 700;
   transform: rotate(-8deg);
+  box-shadow: 0 12px 28px rgba(54, 53, 49, 0.07);
 }
 
 .section-heading h2 {
@@ -377,7 +422,7 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(66px, 8vw, 104px) clamp(18px, 4vw, 48px) clamp(66px, 7vw, 92px);
+  /* padding: clamp(66px, 8vw, 104px) clamp(18px, 4vw, 48px) clamp(66px, 7vw, 92px); */
   border-radius: clamp(38px, 7vw, 82px) clamp(38px, 7vw, 82px) 0 0;
   /* background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(239, 239, 236, 0.82)),
@@ -411,12 +456,18 @@ a {
 
 .template-footer {
   padding-top: 28px;
-  padding-bottom: 48px;
+  padding-bottom: 0px;
   border-top: 1px solid rgba(30, 30, 30, 0.08);
   /* background: rgba(255, 255, 255, 0.44); */
 }
 
 @media (max-width: 700px) {
+  .site-nav {
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
   .template-nav,
   .template-footer {
     align-items: center;
@@ -450,5 +501,28 @@ a {
   .service-icon {
     margin-right: auto;
     margin-left: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .creator-company {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .profile-mark span {
+    left: 50%;
+    top: 78%;
+    transform: translateX(-50%) rotate(-4deg);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .company-tile,
+  .pill-button {
+    animation: none;
+    transition: none;
   }
 }
