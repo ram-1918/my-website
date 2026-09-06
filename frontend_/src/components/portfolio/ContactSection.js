@@ -20,7 +20,7 @@ function Footer({ profile }) {
     <footer className="w-full bg-white template-footer">
       <span className="inline-flex items-center gap-2">
         <Copyright aria-hidden="true" className="w-4 h-4" />
-        2026 {profile.fullName}. All rights reserved. v1.3
+        2026 {profile.fullName}. All rights reserved. v1.4
       </span>
       <SocialLinks
         email={profile.email}
